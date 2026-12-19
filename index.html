@@ -23,6 +23,23 @@
   <!-- IPHONE --><span class="btn soon">iPhone: coming soon to the App Store</span>
 </div>
 <p class="small" style="text-align:center">It's free, with no ads and nothing to buy. It's new, so expect a few rough edges.</p>
+<p id="players" class="players" hidden></p>
+<script>
+// Player numbers from the game server, which updates them every 5 minutes.
+// Shown only once there are 50 players; "playing now" only if they're fresh.
+fetch('https://raw.githubusercontent.com/nickxadkins/hollowreach-site/stats/stats.json?t=' + Date.now())
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (s) {
+    if (!s || !(s.players >= 50)) return;
+    var el = document.getElementById('players');
+    var text = '<b>' + s.players.toLocaleString() + '</b> players have made a character';
+    var fresh = Date.now() - Date.parse(s.updated) < 20 * 60 * 1000;
+    if (fresh) text += ' &middot; <b>' + s.online.toLocaleString() + '</b> playing now';
+    el.innerHTML = text;
+    el.hidden = false;
+  })
+  .catch(function () {});
+</script>
 
 <h2>What it's like</h2>
 <p>Hollowreach is one world that everyone plays in together. You start with nothing in the village of Brindlewick and work your way up: chop trees, mine, fish, cook, smith, and learn to fight with a sword, a bow or spells. There are 15 skills to level and 73 quests from the people you meet along the way.</p>

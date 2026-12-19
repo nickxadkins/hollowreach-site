@@ -22,3 +22,5 @@ video, .shot { width: 100%; border: 1px solid var(--line); border-radius: 6px; d
 footer { text-align: center; color: var(--dim); font: 14px system-ui, sans-serif; padding: 24px 12px 40px; border-top: 1px solid var(--line); }
 footer a { margin: 0 8px; }
 li { margin: 4px 0; }
+.players { text-align: center; color: var(--text); font-size: 17px; margin: 4px 0 18px; }
+.players b { color: var(--brass); }
