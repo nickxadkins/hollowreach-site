@@ -2,29 +2,209 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hollowreach: an old-school online game for phone and PC</title>
-<meta name="description" content="An old-school online game you can play on your phone or your PC, with the same character on both. Skill up, quest, fight bosses and trade.">
+<meta name="description" content="An old-school online game you can play on your phone or your PC, with the same character on both. Skill up, quest, fight bosses and trade. Free, with no ads.">
+<meta name="theme-color" content="#120d09">
 <meta property="og:title" content="Hollowreach">
-<meta property="og:description" content="An old-school online game you can play on your phone or your PC, with the same character on both.">
+<meta property="og:description" content="An old-school online game you can play on your phone or your PC, with the same character on both. Free, with no ads.">
 <meta property="og:image" content="img/04_kiln_heart_boss.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><img src="img/wordmark.png" alt="Hollowreach"></header>
-<nav><a href="index.html">Home</a><a href="support.html">Help</a><a href="rules.html">Player rules</a><a href="privacy.html">Privacy</a></nav>
-<main>
-<p class="lead">An old-school online game you can play on your phone or your PC, with the same character on both.</p>
-<video src="img/teaser.mp4" poster="img/teaser_poster.jpg" controls playsinline preload="none"></video>
+<body class="home">
 
-<div class="buttons">
-  <!-- WINDOWS --><a class="btn" href="https://nickxadkins.itch.io/hollowreach">Download for Windows (free)</a>
-  <!-- IPHONE --><span class="btn soon">iPhone: coming soon to the App Store</span>
+<div class="topbar" id="topbar">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="34" height="34"><span>Hollowreach</span></a>
+  <nav class="toplinks">
+    <a href="#world">The world</a>
+    <a href="#news">What's new</a>
+    <a href="support.html">Help</a>
+    <a class="btn small-btn" href="#play">Play free</a>
+  </nav>
 </div>
-<p class="small" style="text-align:center">It's free, with no ads and nothing to buy. It's new, so expect a few rough edges.</p>
-<p id="players" class="players" hidden></p>
+
+<section class="hero">
+  <video class="hero-bg" id="herovid" autoplay muted loop playsinline preload="auto" poster="img/hero_wide.jpg" aria-hidden="true"></video>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <h1><img class="hero-logo" src="img/wordmark.png" alt="Hollowreach"></h1>
+    <p class="hero-line">An old-school online game.<br>One character, on your phone <span class="nw">and your PC.</span></p>
+    <div class="hero-buttons" id="play">
+      <!-- WINDOWS --><a class="btn big" id="btn-win" href="https://nickxadkins.itch.io/hollowreach">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.2 10.4 4v7.3H3zm8.4-1.4L21 2.5v8.8h-9.6zM3 12.7h7.4V20L3 18.8zm8.4 0H21v8.8l-9.6-1.4z"/></svg>
+        <span><b>Play free on Windows</b><small>Download from itch.io</small></span>
+      </a>
+      <!-- IPHONE --><span class="btn big soon" id="btn-ios">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.8-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+        <span><b>iPhone</b><small>Coming soon to the App Store</small></span>
+      </span>
+    </div>
+    <ul class="hero-facts">
+      <li>Free</li><li>No ads</li><li>Nothing to buy</li><li>Phone and PC</li>
+    </ul>
+    <p id="players" class="players" hidden></p>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label="Scroll down"><span></span></a>
+</section>
+
+<main>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2 class="section-title">One world, and everyone's in it</h2>
+    <p class="intro">You start with nothing in the village of Brindlewick and work your way up. Chop trees, mine, fish, cook and smith your own gear, then take it further out, where things get a lot meaner. Anything you find, you can trade.</p>
+    <div class="stats">
+      <div><b>15</b><span>skills to level</span></div>
+      <div><b>73</b><span>quests</span></div>
+      <div><b>9</b><span>regions</span></div>
+      <div><b>17</b><span>bosses</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="world">
+  <div class="wrap">
+    <h2 class="section-title">The world</h2>
+
+    <div class="feature">
+      <img src="img/01_brindlewick.jpg" alt="The village of Brindlewick by the river" loading="lazy">
+      <div>
+        <span class="tag">Mossvale &middot; where everyone starts</span>
+        <h3>Brindlewick</h3>
+        <p>A quiet village on the river. The people here have plenty of small jobs for someone new, and the woods and the riverbank are where your first skills come from.</p>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <img src="img/07_cairnhold.jpg" alt="The walled stone village of Cairnhold" loading="lazy">
+      <div>
+        <span class="tag">The Highmoor &middot; levels 30 to 40</span>
+        <h3>Cairnhold</h3>
+        <p>A walled stone village up on the open moor, past the fens. By the time you get here you'll have a few quests behind you and a lot more ahead.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <img src="img/09_rime_isles.jpg" alt="A player walking through the snowy Rime Isles" loading="lazy">
+      <div>
+        <span class="tag">The Rime Isles &middot; levels 70 to 80</span>
+        <h3>The Rime Isles</h3>
+        <p>Snowbound islands out in the cold sea. You get there on the ferry from Calderhithe, and it's a long way from anywhere safe.</p>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <img src="img/03_glass_mantis.jpg" alt="A player in sunsteel armour fighting a glass mantis" loading="lazy">
+      <div>
+        <span class="tag">The Cinderfells &middot; levels 80 to 99</span>
+        <h3>Glass mantises</h3>
+        <p>Ash-grey fells round a volcano, and the hardest place in the game. The glass mantis hits fast. Bring better armour than you think you need.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <img src="img/04_kiln_heart_boss.jpg" alt="The Kiln Heart boss in its forge under the mountain" loading="lazy">
+      <div>
+        <span class="tag">Boss &middot; level 99</span>
+        <h3>The Kiln Heart</h3>
+        <p>Still working its forge deep under Mount Kiln. It's the toughest of the 17 bosses, and it hits about as hard as it looks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2 class="section-title">Get better by playing</h2>
+    <p class="intro">No energy timers and nothing for sale. Every level comes from playing.</p>
+    <ul class="skills">
+      <li>Attack</li><li>Strength</li><li>Defense</li><li>Vitality</li><li>Archery</li>
+      <li>Spellcraft</li><li>Prayer</li><li>Woodcutting</li><li>Mining</li><li>Fishing</li>
+      <li>Smithing</li><li>Cooking</li><li>Tailoring</li><li>Herbalism</li><li>Firemaking</li>
+    </ul>
+    <div class="cards3">
+      <div class="card3">
+        <h3>Quests</h3>
+        <p>73 of them, from the people you meet along the way. When you've nothing on the go, the quest box suggests what to do next.</p>
+      </div>
+      <div class="card3">
+        <h3>Trade and duel</h3>
+        <p>Trade with other players face to face or through the Counting House. If you'd rather settle something with a fight, challenge someone to a duel.</p>
+      </div>
+      <div class="card3">
+        <h3>Phone and PC</h3>
+        <p>Your character lives on the server, not on your device. Play on your phone on the bus and pick up on your PC at home, right where you left off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="trailer">
+  <div class="wrap">
+    <h2 class="section-title">See it moving</h2>
+    <video class="trailer" src="img/teaser.mp4" poster="img/teaser_poster.jpg" controls playsinline preload="none"></video>
+    <div class="gallery">
+      <img src="img/06_cinderford_kiln.jpg" alt="The kiln at Cinderford" loading="lazy">
+      <img src="img/12_smoulder_copse.jpg" alt="The Smoulder Copse" loading="lazy">
+      <img src="img/02_sunsteel_armour.jpg" alt="A player in sunsteel armour" loading="lazy">
+      <img src="img/10_rain_with_adler.jpg" alt="A village street in the rain" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="news">
+  <div class="wrap narrow">
+    <h2 class="section-title">What's new</h2>
+    <ul class="news">
+      <li><time datetime="2026-12-20">20 Dec 2026</time><p>The world runs smoother with lots of people on. Big fights and monsters chasing you across rivers no longer cause little pauses.</p></li>
+      <li><time datetime="2026-12-19">19 Dec 2026</time><p>Windows version 0.1.6: loads much faster, no more crash when you quit, and a few quests that got stuck now work.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band dark" id="maker">
+  <div class="wrap narrow center">
+    <h2 class="section-title">Who's making it</h2>
+    <p>Me, Nick. I'm making the old-school online game I always wanted to play. It's new, so expect a few rough edges. If something breaks or you have an idea, message me and I'll look at it.</p>
+    <div class="socials">
+      <a class="btn ghost" href="https://www.facebook.com/hollowreach">Facebook</a>
+      <a class="btn ghost" href="https://www.instagram.com/hollowreachgame/">Instagram</a>
+    </div>
+    <a class="btn big again" href="#play"><span><b>Play free</b><small>Windows now, iPhone soon</small></span></a>
+  </div>
+</section>
+
+</main>
+
+<footer><a href="support.html">Help</a><a href="rules.html">Player rules</a><a href="privacy.html">Privacy policy</a></footer>
+
 <script>
+// Background video: a tall cut for phones held upright, a wide one for everything else.
+(function () {
+  var v = document.getElementById('herovid');
+  var tall = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
+  v.poster = tall ? 'img/hero_tall.jpg' : 'img/hero_wide.jpg';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  v.src = tall ? 'img/hero_tall.mp4' : 'img/hero_wide.mp4';
+  var p = v.play(); if (p && p.catch) p.catch(function () {});
+})();
+
+// On an iPhone or iPad, show the iPhone button first.
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+  var w = document.getElementById('btn-win'), i = document.getElementById('btn-ios');
+  w.parentNode.insertBefore(i, w);
+}
+
+// The top bar gets a solid background once you scroll past the top.
+window.addEventListener('scroll', function () {
+  document.getElementById('topbar').classList.toggle('solid', window.scrollY > 60);
+}, { passive: true });
+
 // Player numbers from the game server, which updates them every 5 minutes.
 // Shown only once there are 50 players; "playing now" only if they're fresh.
 fetch('https://raw.githubusercontent.com/nickxadkins/hollowreach-site/stats/stats.json?t=' + Date.now())
@@ -40,25 +220,5 @@ fetch('https://raw.githubusercontent.com/nickxadkins/hollowreach-site/stats/stat
   })
   .catch(function () {});
 </script>
-
-<h2>What it's like</h2>
-<p>Hollowreach is one world that everyone plays in together. You start with nothing in the village of Brindlewick and work your way up: chop trees, mine, fish, cook, smith, and learn to fight with a sword, a bow or spells. There are 15 skills to level and 73 quests from the people you meet along the way.</p>
-<p>Further out it gets harder. Glass mantises out in the Cinderfells, brine trolls at Calderhithe, and the Kiln Heart, still working its forge deep under Mount Kiln. Trade with other players face to face or through the Counting House, and if you'd rather settle it with a fight, challenge someone to a duel.</p>
-<p>Your character lives on the server, not on your device, so you can play on your phone on the bus and pick up on your PC at home right where you left off.</p>
-
-<div class="grid">
-  <img class="shot" src="img/01_brindlewick.jpg" alt="The village of Brindlewick by the river">
-  <img class="shot" src="img/03_glass_mantis.jpg" alt="Fighting a glass mantis">
-  <img class="shot" src="img/04_kiln_heart_boss.jpg" alt="The Kiln Heart boss">
-  <img class="shot" src="img/02_sunsteel_armour.jpg" alt="A player in sunsteel armour">
-  <img class="shot" src="img/07_cairnhold.jpg" alt="The town of Cairnhold">
-  <img class="shot" src="img/09_rime_isles.jpg" alt="The snowy Rime Isles">
-</div>
-
-<h2>Who's making it</h2>
-<p>Me, Nick. I'm making the old-school online game I always wanted to play, on your phone or your PC with the same character. If something breaks or you have an idea, message me and I'll look at it.</p>
-<p>Follow along on <a href="https://www.facebook.com/hollowreach">Facebook</a> and <a href="https://www.instagram.com/hollowreachgame/">Instagram</a>.</p>
-</main>
-<footer><a href="support.html">Help</a><a href="rules.html">Player rules</a><a href="privacy.html">Privacy policy</a></footer>
 </body>
 </html>
