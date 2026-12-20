@@ -119,6 +119,7 @@ li { margin: 4px 0; }
 .news p { margin: 0; }
 
 .socials { display: flex; gap: 12px; justify-content: center; margin: 22px 0 30px; }
+.support { font-size: 16px; opacity: 0.85; margin-bottom: 0; }
 .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); font-size: 16px; padding: 10px 20px; }
 .btn.ghost:hover { border-color: var(--brass); color: var(--brass2); }
 .btn.big.again { padding: 14px 34px; }
