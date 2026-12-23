@@ -15,12 +15,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=20261223">
+<link rel="stylesheet" href="style.css?v=20261223b">
 </head>
 <body class="home">
 
 <div class="topbar" id="topbar">
   <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="34" height="34"><span>Hollowreach</span></a>
+  <span id="server" class="server" role="status" hidden></span>
   <nav class="toplinks">
     <a href="#world">The world</a>
     <a href="#news">What's new</a>
@@ -49,7 +50,6 @@
     <ul class="hero-facts">
       <li>Free</li><li>No ads</li><li>Nothing to buy</li><li>Phone and PC</li>
     </ul>
-    <p id="server" class="server" hidden></p>
     <p id="players" class="players" hidden></p>
   </div>
   <a class="scroll-cue" href="#about" aria-label="Scroll down"><span></span></a>
@@ -228,7 +228,8 @@ fetch('https://raw.githubusercontent.com/nickxadkins/hollowreach-site/stats/stat
     var recent = Date.now() - Date.parse(s.updated) < 20 * 60 * 1000;
     if (recent && typeof s.up === 'boolean') {
       var light = document.getElementById('server');
-      light.textContent = s.up ? 'Server online' : 'Server down for a bit. Check back soon.';
+      light.textContent = s.up ? 'Server online' : 'Server down';
+      if (!s.up) light.title = 'Down for a bit. Check back soon.';
       light.classList.toggle('down', !s.up);
       light.hidden = false;
     }
