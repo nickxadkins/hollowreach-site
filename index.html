@@ -49,6 +49,7 @@
     <ul class="hero-facts">
       <li>Free</li><li>No ads</li><li>Nothing to buy</li><li>Phone and PC</li>
     </ul>
+    <p id="server" class="server" hidden></p>
     <p id="players" class="players" hidden></p>
   </div>
   <a class="scroll-cue" href="#about" aria-label="Scroll down"><span></span></a>
@@ -59,7 +60,7 @@
 <section class="band" id="about">
   <div class="wrap">
     <h2 class="section-title">One world, and everyone's in it</h2>
-    <p class="intro">You start with nothing in the village of Brindlewick and work your way up. Chop trees, mine, fish, cook and smith your own gear, then take it further out, where things get a lot meaner. Anything you find, you can trade.</p>
+    <p class="intro">You start with nothing in the village of Brindlewick and work your way up. Chop trees, mine, fish, cook and smith your own gear, then take it further out, where things get a lot meaner. Most of what you find, you can trade.</p>
     <div class="stats">
       <div><b>15</b><span>skills to level</span></div>
       <div><b>83</b><span>quests</span></div>
@@ -163,6 +164,8 @@
   <div class="wrap narrow">
     <h2 class="section-title">What's new</h2>
     <ul class="news">
+      <li><time datetime="2026-12-23">23 Dec 2026</time><p>Windows version 0.1.14: quests are a lot easier to follow. You see the job and the rewards before you say yes, people with a quest have a ! over their head, and your progress pops up as you go. Rocks, carts and bridge walls are properly solid now, and the stones in The Seven Hums are carved in the shape of their names.</p></li>
+      <li><time datetime="2026-12-22">22 Dec 2026</time><p>Windows version 0.1.13: hit numbers and health bars no longer show through houses and hills.</p></li>
       <li><time datetime="2026-12-20">20 Dec 2026</time><p>Out now on PC, and on iPhone as soon as Apple approves it: animals all over the world, from deer and hares in the vale to ash lizards in the Cinderfells. The last two Cinderfells quests, and a new boss under the Kiln Hall, the Seventh Choir. Spells hit harder at every level, creatures stop chasing you at the edge of town, and a new menu shows everything you can open.</p></li>
       <li><time datetime="2026-12-20">20 Dec 2026</time><p>The world runs smoother with lots of people on. Big fights and monsters chasing you across rivers no longer cause little pauses.</p></li>
       <li><time datetime="2026-12-19">19 Dec 2026</time><p>Windows version 0.1.6: loads much faster, no more crash when you quit, and a few quests that got stuck now work.</p></li>
@@ -219,7 +222,17 @@ window.addEventListener('scroll', function () {
 fetch('https://raw.githubusercontent.com/nickxadkins/hollowreach-site/stats/stats.json?t=' + Date.now())
   .then(function (r) { return r.ok ? r.json() : null; })
   .then(function (s) {
-    if (!s || !(s.players >= 50)) return;
+    if (!s) return;
+    // The light: s.up is the server's own check that the game is running. If
+    // the numbers are old, the server can't be heard from, so nothing is said.
+    var recent = Date.now() - Date.parse(s.updated) < 20 * 60 * 1000;
+    if (recent && typeof s.up === 'boolean') {
+      var light = document.getElementById('server');
+      light.textContent = s.up ? 'Server online' : 'Server down for a bit. Check back soon.';
+      light.classList.toggle('down', !s.up);
+      light.hidden = false;
+    }
+    if (!(s.players >= 50)) return;
     var el = document.getElementById('players');
     var text = '<b>' + s.players.toLocaleString() + '</b> players have made a character';
     var fresh = Date.now() - Date.parse(s.updated) < 20 * 60 * 1000;
