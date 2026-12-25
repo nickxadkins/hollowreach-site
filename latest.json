@@ -1,6 +1,6 @@
 {
- "version": "0.1.17",
+ "version": "0.1.18",
  "base": "http://131.186.5.250/",
- "manifest": "v/0.1.17.json",
- "manifest_sha256": "cfbdbc9bd8474344c6a202bbbebd4528fc091337b413763bf3b71dfcee810cdf"
+ "manifest": "v/0.1.18.json",
+ "manifest_sha256": "5263954ddbdd89de35369fd99cf05f95ebbef6ebf91141cd86c15158fe67cffa"
 }
